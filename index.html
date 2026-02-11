@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Esperanza Danitza 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:radial-gradient(circle at top,#ff758c,#ff7eb3,#ff4081);
+    overflow-x:hidden;
+    overflow-y:auto;
+    color:white;
+    text-align:center;
+}
+
+/* SOBRE */
+.envelope{
+    position:fixed;
+    width:300px;
+    height:200px;
+    background:#ff4081;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    cursor:pointer;
+    z-index:20;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    box-shadow:0 20px 40px rgba(0,0,0,.4);
+    border-radius:10px;
+    transition:1s;
+}
+
+.flap{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#e91e63;
+    clip-path:polygon(0 0,100% 0,50% 60%);
+    transform-origin:top;
+    transition:1s;
+}
+
+.letter{
+    position:absolute;
+    background:white;
+    width:260px;
+    height:160px;
+    border-radius:10px;
+    padding:15px;
+    color:#ff4081;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* CONTENIDO */
+.content{
+    display:none;
+    padding:40px 20px;
+}
+
+.content h2{
+    font-family:'Dancing Script',cursive;
+    font-size:38px;
+}
+
+/* FOTO */
+.photo{
+    margin-top:20px;
+    display:inline-block;
+    background:white;
+    padding:10px;
+    border-radius:10px;
+    transform:rotate(-3deg);
+    box-shadow:0 15px 30px rgba(0,0,0,.4);
+}
+
+.photo img{
+    width:250px;
+    border-radius:10px;
+}
+
+/* CONTADOR */
+.counter{
+    margin-top:20px;
+    font-weight:bold;
+}
+
+/* BOTÓN */
+.btn{
+    margin-top:20px;
+    padding:10px 25px;
+    background:#ff4081;
+    border:none;
+    border-radius:25px;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff4081;
+    transition:.3s;
+}
+.btn:hover{transform:scale(1.1);}
+
+/* CORAZONES */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:18px;
+    animation:float 6s linear infinite;
+    opacity:.8;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-110vh);}
+}
+
+/* ESTRELLAS */
+.star{
+    position:fixed;
+    background:white;
+    width:2px;
+    height:2px;
+    border-radius:50%;
+    animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+    from{opacity:.2;}
+    to{opacity:1;}
+}
+
+/* PARTÍCULAS */
+.sparkle{
+    position:fixed;
+    width:4px;
+    height:4px;
+    background:white;
+    border-radius:50%;
+    pointer-events:none;
+    animation:spark 1s linear forwards;
+}
+
+@keyframes spark{
+    from{transform:scale(1);opacity:1;}
+    to{transform:scale(3);opacity:0;}
+}
+
+@media(max-width:600px){
+    .photo img{width:200px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SOBRE -->
+<div class="envelope" onclick="openLetter()">
+    <div class="flap"></div>
+    <div class="letter">
+        <h3>Para Esperanza Danitza 💖</h3>
+        <p>Toca para abrir mi corazón...</p>
+    </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="content" id="content">
+
+<h2>Para la dueña de mi corazón 💖</h2>
+
+<p>
+    Desde que llegaste a mi vida, todo tiene más sentido. 
+    Tu sonrisa ilumina mis días y tu amor me da fuerza cada segundo. 
+    Gracias por existir, por acompañarme y por hacerme tan feliz.
+    Te amo más de lo que las palabras pueden expresar ❤️ 
+    Perdóname por mis errores y por no saber cuidarte como mereces.
+    Me duele imaginar que mis palabras o acciones hayan lastimado lo que construimos con tanto cariño. 
+    No quiero orgullo, quiero paz contigo. Quiero abrazarte sin miedo, mirarte y sentir, que aun somos nosotros. 
+    Si me das una oportunidad, prometo demostrarte con hechos que aprendí.... 
+    y que TE AMO MAS DE LO QUE SÉ DECIR 💖....
+</p>
+
+<div class="photo">
+    <img src="foto.jpg" alt="Nosotros">
+</div>
+
+<div class="counter">
+Nuestro amor comenzó hace:<br>
+<span id="time"></span>
+</div>
+
+<div style="margin-top:30px;">
+    <h3>¿Me perdonas? 🥺</h3>
+    <button class="btn" onclick="yesForgive()">Sí 💖</button>
+    <button class="btn" id="noBtn" onmouseover="moveNo()">No 😈</button>
+</div>
+<p id="answer" style="margin-top:20px;font-weight:bold;"></p>
+
+</div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+<source src="audio.mp3" type="audio/mp3">
+</audio>
+
+<audio id="openSound">
+<source src="https://www.soundjay.com/misc/sounds/paper-rip-01.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+function openLetter(){
+    const env=document.querySelector(".envelope");
+    document.getElementById("openSound").play();
+    env.classList.add("open");
+
+    setTimeout(()=>{
+        env.style.display="none";
+        document.getElementById("content").style.display="block";
+        document.getElementById("music").play();
+        startHearts();
+        createStars();
+    },1500);
+}
+
+/* CONTADOR */
+const startDate=new Date("2025-07-07T00:00:00");
+
+function updateTime(){
+    const now=new Date();
+    let diff=Math.floor((now-startDate)/1000);
+
+    const days=Math.floor(diff/(3600*24));
+    diff%=3600*24;
+    const hours=Math.floor(diff/3600);
+    diff%=3600;
+    const minutes=Math.floor(diff/60);
+    const seconds=diff%60;
+
+    document.getElementById("time").innerHTML=
+    `${days} días ${hours} horas ${minutes} minutos ${seconds} segundos`;
+}
+
+setInterval(updateTime,1000);
+updateTime();
+
+/* CORAZONES */
+function startHearts(){
+    for(let i=0;i<80;i++){
+        const h=document.createElement("div");
+        h.className="heart";
+        h.innerHTML="❤️";
+        h.style.left=Math.random()*100+"vw";
+        h.style.animationDuration=(4+Math.random()*4)+"s";
+        document.body.appendChild(h);
+    }
+}
+
+/* ESTRELLAS */
+function createStars(){
+    for(let i=0;i<100;i++){
+        const s=document.createElement("div");
+        s.className="star";
+        s.style.left=Math.random()*100+"vw";
+        s.style.top=Math.random()*100+"vh";
+        document.body.appendChild(s);
+    }
+}
+
+/* PARTÍCULAS AL TOCAR */
+document.addEventListener("click",function(e){
+    for(let i=0;i<8;i++){
+        const s=document.createElement("div");
+        s.className="sparkle";
+        s.style.left=e.clientX+"px";
+        s.style.top=e.clientY+"px";
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),1000);
+    }
+});
+
+function yesForgive(){
+    document.getElementById("answer").innerHTML=
+    "Sabía que aún hay amor entre nosotros 💖🥹";
+
+    setTimeout(()=>{
+        window.open("https://wa.me/59178636985?text=Sí%20te%20perdono%20mi%20amor%20💖","_blank");
+    },1500);
+}
+
+function moveNo(){
+    const btn=document.getElementById("noBtn");
+    const x=Math.random()*(window.innerWidth-100);
+    const y=Math.random()*(window.innerHeight-50);
+    btn.style.position="absolute";
+    btn.style.left=x+"px";
+    btn.style.top=y+"px";
+}
+
+</script>
+
+</body>
+</html>
